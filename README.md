@@ -1,17 +1,102 @@
-# React + Vite
+🌤️ Weather App (React + OpenWeather API)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and beautiful React Weather Application that displays the current temperature, weather condition, and city information using the OpenWeather API.
+Users can search for any city and instantly get updated weather details.
 
-Currently, two official plugins are available:
+🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🌎 Search weather of any city
 
-## React Compiler
+🌡️ Displays temperature in Celsius
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+⛅ Dynamic weather icons based on weather condition
 
-## Expanding the ESLint configuration
+📆 Shows current date
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Weather-App
+🎨 Modern UI using Tailwind CSS
+
+⚡ Fast API integration using fetch()
+
+🔄 Real-time updates on city search
+
+🛠️ Tech Stack
+
+React.js
+
+Tailwind CSS
+
+OpenWeather API
+
+JavaScript (ES6+)
+
+📦 Installation & Setup
+1️⃣ Clone the repository
+git clone https://github.com/your-username/weather-app.git
+
+2️⃣ Install dependencies
+npm install
+
+3️⃣ Add your OpenWeather API key
+
+Create a file:
+
+.env
+
+
+Inside add:
+
+REACT_APP_API_KEY=your_api_key_here
+
+
+(If you used the key directly in code, skip this step.)
+
+4️⃣ Start the app
+npm start
+
+
+Your app will now run at:
+
+http://localhost:3000
+
+🔍 API Used
+
+Weather info is fetched from:
+
+https://api.openweathermap.org/data/2.5/weather
+
+📁 Folder Structure
+weather-app/
+│── public/
+│   ├── Cloud.png
+│   ├── Rain.png
+│   ├── Sun.png
+│   └── mist.png
+│
+│── src/
+│   ├── Body.jsx
+│   ├── App.js
+│   └── index.js
+│
+│── package.json
+│── tailwind.config.js
+│── README.md
+
+🧩 How It Works
+
+App loads with a default city (Delhi)
+
+API is called inside useEffect()
+
+Data is stored in state using:
+
+const [weatherData, setWeatherData] = useState(null);
+
+
+Temperature is converted from Kelvin → Celsius:
+
+Math.round(weatherData.main.temp - 273.15)
+
+
+Weather icons update dynamically based on:
+
+Clouds, Rain, Clear, Mist, Haze
